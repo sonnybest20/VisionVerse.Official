@@ -1,619 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionVerse Admin Portal</title>
 
-<title>VisionVerse Official</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#070b16;
-    color:white;
-    overflow-x:hidden;
-}
-
-/* PARTICLES */
-#particles-js{
-    position:fixed;
-    width:100%;
-    height:100%;
-    z-index:-1;
-}
-
-/* HEADER */
-header{
-    position:fixed;
-    top:0;
-    width:100%;
-    padding:15px 8%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:rgba(0,0,0,0.45);
-    backdrop-filter:blur(10px);
-    z-index:999;
-    border-bottom:1px solid rgba(255,255,255,0.08);
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.logo img{
-    width:55px;
-}
-
-.logo h2{
-    font-size:28px;
-    font-weight:700;
-    background:linear-gradient(to right,#ff3131,#ff7b00,#ffe600);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:25px;
-    transition:0.3s;
-    font-weight:500;
-}
-
-nav a:hover{
-    color:#ffb300;
-}
-
-/* HERO */
-.hero{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    text-align:center;
-    padding:130px 20px 80px;
-}
-
-.hero h1{
-    font-size:75px;
-    font-weight:800;
-    margin-bottom:20px;
-    background:linear-gradient(to right,#ff3131,#ff9900,#ffe600);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-}
-
-.hero p{
-    max-width:800px;
-    opacity:0.9;
-    line-height:1.8;
-    font-size:18px;
-}
-
-.hero-buttons{
-    margin-top:35px;
-    display:flex;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    padding:15px 35px;
-    border-radius:50px;
-    text-decoration:none;
-    color:white;
-    font-weight:600;
-    transition:0.3s;
-}
-
-.primary{
-    background:linear-gradient(to right,#ff3131,#ff9900);
-}
-
-.secondary{
-    border:2px solid #ff9d00;
-}
-
-.btn:hover{
-    transform:translateY(-5px);
-}
-
-/* SECTION */
-section{
-    padding:100px 8%;
-}
-
-.title{
-    text-align:center;
-    font-size:45px;
-    margin-bottom:60px;
-    color:#ffb300;
-}
-
-/* CARDS */
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:25px;
-}
-
-.card{
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:25px;
-    padding:30px;
-    transition:0.3s;
-    backdrop-filter:blur(8px);
-}
-
-.card:hover{
-    transform:translateY(-10px);
-    border-color:#ff9d00;
-}
-
-.card h3{
-    margin-bottom:15px;
-}
-
-/* ANNIVERSARY */
-.anniversary{
-    background:url('2b5e9b3c-453a-485d-bbfe-962b06f1dd37.png');
-    background-size:cover;
-    background-position:center;
-    border-radius:30px;
-    padding:100px 30px;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-}
-
-.anniversary::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,0.6);
-}
-
-.anniversary-content{
-    position:relative;
-    z-index:2;
-}
-
-.anniversary h1{
-    font-size:65px;
-    margin-bottom:20px;
-}
-
-.countdown{
-    display:flex;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-    margin-top:35px;
-}
-
-.time-box{
-    width:140px;
-    background:rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:25px;
-    backdrop-filter:blur(8px);
-}
-
-.time-box h2{
-    font-size:45px;
-    color:#ffb300;
-}
-
-/* STAFF */
-.staff-card{
-    text-align:center;
-}
-
-.staff-card img{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    border:4px solid #ff9d00;
-    margin-bottom:15px;
-}
-
-/* ROBLOX PROFILE */
-.profile-box{
-    text-align:center;
-}
-
-.profile-box img{
-    width:140px;
-    border-radius:20px;
-    margin-bottom:15px;
-}
-
-/* NEWS */
-.news-item{
-    margin-bottom:25px;
-    padding-bottom:20px;
-    border-bottom:1px solid rgba(255,255,255,0.1);
-}
-
-/* FOOTER */
-footer{
-    padding:40px;
-    text-align:center;
-    opacity:0.7;
-}
-
-/* MOBILE */
-@media(max-width:900px){
-
-    nav{
-        display:none;
+  <style>
+    body {
+      background: #000;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
     }
 
-    .hero h1{
-        font-size:48px;
+    .glow-red {
+      box-shadow: 0 0 40px rgba(255, 0, 0, 0.3);
     }
 
-    .anniversary h1{
-        font-size:45px;
+    .glow-yellow {
+      box-shadow: 0 0 40px rgba(255, 230, 0, 0.2);
     }
 
-}
-
-</style>
+    .gradient-text {
+      background: linear-gradient(to right, #ff3b3b, #ffd500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
 </head>
+<body class="text-white">
+
+  <!-- Background Glow -->
+  <div class="fixed top-0 left-0 w-96 h-96 bg-red-500 opacity-20 blur-3xl rounded-full"></div>
+  <div class="fixed bottom-0 right-0 w-96 h-96 bg-yellow-400 opacity-20 blur-3xl rounded-full"></div>
+
+  <div class="flex min-h-screen relative z-10">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-zinc-950 border-r border-zinc-800 p-6 hidden lg:flex flex-col">
+
+      <div class="flex items-center gap-4 mb-10">
+        <img
+          src="VISION_1-removebg-preview.png"
+          alt="VisionVerse Logo"
+          class="w-14 h-14 object-contain"
+        />
+
+        <div>
+          <h1 class="text-3xl font-black gradient-text">
+            VisionVerse
+          </h1>
+          <p class="text-zinc-400 text-sm">Admin Portal</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-3">
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Dashboard</button>
+
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Members</button>
+
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Moderation</button>
+
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Events</button>
+
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Announcements</button>
+
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Discord Server</button>
+
+        <button class="bg-zinc-900 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 px-5 py-4 rounded-2xl font-bold text-left">Settings</button>
+      </nav>
+
+      <div class="mt-auto bg-gradient-to-r from-red-500/20 to-yellow-400/20 border border-zinc-800 rounded-3xl p-5 glow-red">
+        <h2 class="text-xl font-bold mb-2">VisionVerse Anniversary</h2>
+        <p class="text-zinc-300 text-sm">
+          5 Years Of Vision, One Future
+        </p>
+
+        <button class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-red-500 to-yellow-400 text-black font-black hover:scale-105 transition-all duration-300">
+          Manage Event
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 lg:p-10">
+
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row justify-between gap-6 items-start lg:items-center mb-10">
+
+        <div>
+          <h1 class="text-5xl font-black mb-3">
+            Welcome Back,
+            <span class="gradient-text">Admin</span>
+          </h1>
+
+          <p class="text-zinc-400 text-lg">
+            Control and monitor VisionVerse operations.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4 w-full lg:w-auto">
+          <input
+            type="text"
+            placeholder="Search..."
+            class="bg-zinc-900 border border-zinc-800 rounded-2xl px-5 py-3 outline-none focus:border-yellow-400 transition-all w-full lg:w-80"
+          />
+
+          <div class="w-14 h-14 rounded-full bg-gradient-to-r from-red-500 to-yellow-400 p-[2px]">
+            <div class="w-full h-full rounded-full bg-black flex items-center justify-center font-black">
+              VV
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 glow-red hover:border-red-500 transition-all duration-300">
+          <p class="text-zinc-400 mb-2">Total Members</p>
+          <h2 class="text-5xl font-black gradient-text">12,842</h2>
+          <p class="text-zinc-500 mt-2">+328 this month</p>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 glow-yellow hover:border-yellow-400 transition-all duration-300">
+          <p class="text-zinc-400 mb-2">Discord Online</p>
+          <h2 class="text-5xl font-black gradient-text">1,234</h2>
+          <p class="text-zinc-500 mt-2">Currently active</p>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 glow-red hover:border-red-500 transition-all duration-300">
+          <p class="text-zinc-400 mb-2">Reports Today</p>
+          <h2 class="text-5xl font-black gradient-text">17</h2>
+          <p class="text-zinc-500 mt-2">Need moderation</p>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 glow-yellow hover:border-yellow-400 transition-all duration-300">
+          <p class="text-zinc-400 mb-2">Events Running</p>
+          <h2 class="text-5xl font-black gradient-text">3</h2>
+          <p class="text-zinc-500 mt-2">Anniversary ongoing</p>
+        </div>
+      </section>
+
+      <!-- Panels -->
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+        <div class="xl:col-span-2 bg-zinc-950 border border-zinc-800 rounded-3xl p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-black">Recent Activity</h2>
+
+            <button class="bg-gradient-to-r from-red-500 to-yellow-400 text-black px-5 py-3 rounded-2xl font-black hover:scale-105 transition-all duration-300">
+              View All
+            </button>
+          </div>
+
+          <div class="space-y-4">
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex justify-between items-center">
+              <p>Ace promoted to Side Director.</p>
+              <span class="text-zinc-500">Now</span>
+            </div>
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex justify-between items-center">
+              <p>VisionVerse banner updated.</p>
+              <span class="text-zinc-500">5 min ago</span>
+            </div>
+
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex justify-between items-center">
+              <p>New giveaway created.</p>
+              <span class="text-zinc-500">10 min ago</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-6">
+          <h2 class="text-3xl font-black mb-6">Quick Actions</h2>
+
+          <div class="grid gap-4">
+            <button class="bg-zinc-900 border border-zinc-800 hover:border-yellow-400 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 rounded-2xl py-4 font-bold">
+              Create Announcement
+            </button>
+
+            <button class="bg-zinc-900 border border-zinc-800 hover:border-yellow-400 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 rounded-2xl py-4 font-bold">
+              Manage Staff
+            </button>
+
+            <button class="bg-zinc-900 border border-zinc-800 hover:border-yellow-400 hover:bg-gradient-to-r hover:from-red-500 hover:to-yellow-400 hover:text-black transition-all duration-300 rounded-2xl py-4 font-bold">
+              Upload Banner
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Anniversary Banner -->
+      <section class="mt-8 rounded-[2rem] overflow-hidden border border-zinc-800 bg-gradient-to-r from-red-500/20 via-black to-yellow-400/20 p-8 glow-red">
+        <h2 class="text-5xl font-black gradient-text mb-3">
+          VisionVerse Anniversary 2026
+        </h2>
+
+        <p class="text-zinc-300 text-xl mb-2">
+          5 Years Of Vision, One Future
+        </p>
+
+        <p class="text-zinc-500 max-w-3xl mb-6">
+          Celebrate the future of VisionVerse with special events, giveaways, community activities, and legendary moments.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <button class="bg-gradient-to-r from-red-500 to-yellow-400 text-black px-6 py-4 rounded-2xl font-black hover:scale-105 transition-all duration-300">
+            Manage Event
+          </button>
+
+          <button class="bg-zinc-900 border border-zinc-700 hover:border-yellow-400 px-6 py-4 rounded-2xl font-bold transition-all duration-300">
+            View Details
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-10 text-center text-zinc-600 text-sm">
+        © 2026 VisionVerse — Future. Unity. Legacy.
+      </footer>
+
+    </main>
+  </div>
 
-<body>
-
-<div id="particles-js"></div>
-
-<!-- HEADER -->
-<header>
-
-<div class="logo">
-<img src="VISION_1.png">
-<h2>VisionVerse</h2>
-</div>
-
-<nav>
-<a href="#about">About</a>
-<a href="#events">Events</a>
-<a href="#staff">Staff</a>
-<a href="#roblox">Roblox</a>
-<a href="#news">News</a>
-<a href="#join">Join</a>
-</nav>
-
-</header>
-
-<!-- HERO -->
-<section class="hero">
-
-<img src="VISION.png" width="220">
-
-<h1>VisionVerse Community</h1>
-
-<p>
-Welcome to the official VisionVerse website. 
-A growing Roblox community focused on entertainment,
-events, creativity, giveaways, competitions and unforgettable experiences.
-</p>
-
-<div class="hero-buttons">
-<a href="https://discord.gg/YOURINVITE" target="_blank" class="btn primary">
-Join Discord
-</a>
-
-<a href="#events" class="btn secondary">
-Explore Events
-</a>
-</div>
-
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-
-<h1 class="title">About VisionVerse</h1>
-
-<div class="grid">
-
-<div class="card">
-<h3>🎮 Roblox Community</h3>
-<p>
-VisionVerse creates exciting Roblox experiences,
-community activities and memorable events.
-</p>
-</div>
-
-<div class="card">
-<h3>🎉 Huge Events</h3>
-<p>
-We host anniversary celebrations, giveaways,
-art contests, tournaments and much more.
-</p>
-</div>
-
-<div class="card">
-<h3>🌟 Friendly Community</h3>
-<p>
-Our goal is to build a positive, active and
-welcoming community for everyone.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<!-- ANNIVERSARY -->
-<section id="events">
-
-<div class="anniversary">
-
-<div class="anniversary-content">
-
-<h1>VisionVerse 5th Anniversary</h1>
-
-<p>
-Celebrate 5 years of Vision, Unity & Legacy with exciting activities,
-Huge Robux Giveaway, Art Contest and Fun Minigames!
-</p>
-
-<div class="countdown">
-
-<div class="time-box">
-<h2 id="days">00</h2>
-<p>Days</p>
-</div>
-
-<div class="time-box">
-<h2 id="hours">00</h2>
-<p>Hours</p>
-</div>
-
-<div class="time-box">
-<h2 id="minutes">00</h2>
-<p>Minutes</p>
-</div>
-
-<div class="time-box">
-<h2 id="seconds">00</h2>
-<p>Seconds</p>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- DISCORD -->
-<section>
-
-<h1 class="title">Discord Community</h1>
-
-<div class="grid">
-
-<div class="card">
-<h3>👥 Members</h3>
-<h1 id="memberCount">12,450+</h1>
-<p>Community Members</p>
-</div>
-
-<div class="card">
-<h3>💬 Active Chats</h3>
-<p>
-Meet new friends, join voice chats and participate in community discussions.
-</p>
-</div>
-
-<div class="card">
-<h3>🎁 Exclusive Events</h3>
-<p>
-Discord members receive exclusive announcements,
-rewards and event access.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<!-- ROBLOX -->
-<section id="roblox">
-
-<h1 class="title">Roblox Profile</h1>
-
-<div class="grid">
-
-<div class="card profile-box">
-
-<img src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3108C0C0B31C6E0A8A9B6A0B0A5D4A6E-Png/420/420/AvatarHeadshot/Png/noFilter">
-
-<h2>VisionVerse Official</h2>
-
-<p>Roblox Community Group</p>
-
-<br>
-
-<a href="https://www.roblox.com/" target="_blank" class="btn primary">
-Visit Roblox Group
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- STAFF -->
-<section id="staff">
-
-<h1 class="title">Our Staff</h1>
-
-<div class="grid">
-
-<div class="card staff-card">
-<img src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3108C0C0B31C6E0A8A9B6A0B0A5D4A6E-Png/420/420/AvatarHeadshot/Png/noFilter">
-<h3>Clifford</h3>
-<p>Owner</p>
-</div>
-
-<div class="card staff-card">
-<img src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3108C0C0B31C6E0A8A9B6A0B0A5D4A6E-Png/420/420/AvatarHeadshot/Png/noFilter">
-<h3>Moderator</h3>
-<p>Community Staff</p>
-</div>
-
-<div class="card staff-card">
-<img src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-3108C0C0B31C6E0A8A9B6A0B0A5D4A6E-Png/420/420/AvatarHeadshot/Png/noFilter">
-<h3>Developer</h3>
-<p>Game Developer</p>
-</div>
-
-</div>
-
-</section>
-
-<!-- NEWS -->
-<section id="news">
-
-<h1 class="title">Latest News</h1>
-
-<div class="card">
-
-<div class="news-item">
-<h3>🎉 VisionVerse 5th Anniversary</h3>
-<p>
-The biggest VisionVerse event is arriving on 14 May 2026!
-Get ready for giveaways and fun activities.
-</p>
-</div>
-
-<div class="news-item">
-<h3>🎨 Art Contest Open</h3>
-<p>
-Submit your best artwork for a chance to win Robux rewards.
-</p>
-</div>
-
-<div class="news-item">
-<h3>🎁 Huge Giveaway</h3>
-<p>
-Special anniversary giveaway coming soon for all members.
-</p>
-</div>
-
-</div>
-
-</section>
-
-<!-- JOIN -->
-<section id="join">
-
-<div class="anniversary">
-
-<div class="anniversary-content">
-
-<h1>Join VisionVerse Today</h1>
-
-<p>
-Become part of our amazing Roblox community today.
-</p>
-
-<br><br>
-
-<a href="https://discord.gg/YOURINVITE" target="_blank" class="btn primary">
-Join Discord Server
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<footer>
-© 2026 VisionVerse Community — All Rights Reserved.
-</footer>
 
 <script>
+  // View All Button
+  document.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const text = btn.innerText.trim();
 
-/* COUNTDOWN */
+      if (text === 'View All') {
+        alert('Opening full activity logs...');
+      }
 
-const targetDate = new Date("May 14, 2026 00:00:00").getTime();
+      if (text === 'Create Announcement') {
+        const announcement = prompt('Enter announcement message:');
 
-setInterval(() => {
+        if (announcement) {
+          const activitySection = document.querySelector('.space-y-4');
 
-const now = new Date().getTime();
-const distance = targetDate - now;
+          const div = document.createElement('div');
+          div.className = 'bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex justify-between items-center';
 
-const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+          div.innerHTML = `
+            <p>📢 ${announcement}</p>
+            <span class="text-zinc-500">Just now</span>
+          `;
 
-document.getElementById("days").innerHTML = days;
-document.getElementById("hours").innerHTML = hours;
-document.getElementById("minutes").innerHTML = minutes;
-document.getElementById("seconds").innerHTML = seconds;
+          activitySection.prepend(div);
 
-},1000);
+          alert('Announcement created successfully!');
+        }
+      }
 
-/* PARTICLES */
+      if (text === 'Manage Staff') {
+        alert('Opening staff management panel...');
+      }
 
-tsParticles.load("particles-js", {
-particles: {
-number: {
-value: 80
-},
-color: {
-value: ["#ff3131","#ff9d00","#ffe600"]
-},
-shape: {
-type: "circle"
-},
-opacity: {
-value: 0.5
-},
-size: {
-value: 3
-},
-move: {
-enable: true,
-speed: 1
-},
-links: {
-enable: true,
-distance: 150,
-color: "#ff9d00",
-opacity: 0.2
-}
-},
-background: {
-color: "#070b16"
-}
-});
+      if (text === 'Upload Banner') {
+        alert('Banner upload system coming soon.');
+      }
 
+      if (text === 'Manage Event') {
+        alert('Opening VisionVerse Anniversary event manager...');
+      }
+
+      if (text === 'View Details') {
+        alert('VisionVerse Anniversary 2026
+
+Theme: Future. Unity. Legacy.
+Date: 14th May 2026');
+      }
+
+      if (
+        text === 'Dashboard' ||
+        text === 'Members' ||
+        text === 'Moderation' ||
+        text === 'Events' ||
+        text === 'Announcements' ||
+        text === 'Discord Server' ||
+        text === 'Settings'
+      ) {
+        alert(`Opening ${text} section...`);
+      }
+    });
+  });
+
+  // Search System
+  const searchInput = document.querySelector('input');
+
+  searchInput.addEventListener('keyup', () => {
+    const value = searchInput.value.toLowerCase();
+
+    document.querySelectorAll('button').forEach((btn) => {
+      const text = btn.innerText.toLowerCase();
+
+      if (text.includes(value)) {
+        btn.style.display = 'block';
+      } else {
+        btn.style.display = 'none';
+      }
+    });
+  });
 </script>
 
 </body>
